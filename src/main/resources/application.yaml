@@ -1,3 +1,27 @@
 spring:
   application:
     name: chatapp
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/chatapp
+    username: root
+    password: "Dinhluu1259@"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  api:
+    version: v1
+
+  base-url: http://localhost:3030
+
+server:
+  port: 3030
