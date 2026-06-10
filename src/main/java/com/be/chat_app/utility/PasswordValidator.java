@@ -1,4 +1,4 @@
-package com.be.chat_app.utils;
+package com.be.chat_app.utility;
 
 import java.util.regex.Pattern;
 

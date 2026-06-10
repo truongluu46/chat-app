@@ -1,4 +1,4 @@
-package com.be.chat_app.dto.request;
+package com.be.chat_app.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,7 +9,9 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class RoleRequest {
+public class RoleResponse {
+    private Long id;
+
     private String name;
 
     private String description;

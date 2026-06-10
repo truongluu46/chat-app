@@ -1,5 +1,6 @@
 package com.be.chat_app.dto.request;
 
+import com.be.chat_app.entity.Role;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,5 +21,5 @@ public class UserRegistrationRequest {
     private String lastName;
     private String phoneNumber;
     private String profilePicture;
-    private String role;
+    private Role role;
 }

@@ -13,5 +13,7 @@ public class EmptyFieldException extends RuntimeException {
         this.httpStatus = httpStatus;
     }
 
-    public HttpStatus getStatus() {}
+    public HttpStatus getStatus() {
+        return httpStatus;
+    }
 }
