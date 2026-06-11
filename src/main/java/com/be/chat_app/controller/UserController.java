@@ -34,7 +34,7 @@ public class UserController {
     ApiResponse<UserResponse> updateUserAvatar(@PathVariable("userId") Long userId, @RequestParam("avatar") MultipartFile file){
         ApiResponse<UserResponse> apiResponse = new ApiResponse<>();
         apiResponse.setData(userService.uploadUserAvatar(userId, file));
-        return null;
+        return apiResponse;
     }
 
     @GetMapping

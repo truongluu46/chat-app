@@ -3,6 +3,7 @@ package com.be.chat_app.dto.response;
 import com.be.chat_app.entity.ActiveSession;
 import com.be.chat_app.entity.Role;
 import com.be.chat_app.entity.User;
+import com.be.chat_app.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -18,20 +19,19 @@ import java.time.LocalDateTime;
 public class UserResponse {
     private Long id;
 
-    private String firstname;
-
-    private String lastname;
-
     private String email;
 
-
-    private String profilePicture;
+    private String avatarUrl;
 
     private String username;
 
     private String phoneNumber;
 
     private Role role;
+
+    private UserStatus userStatus;
+
+    private LocalDateTime lastLogin = LocalDateTime.now();
 
 
   //  private boolean isEnabled = true;
@@ -40,10 +40,7 @@ public class UserResponse {
 
     public UserResponse(User user) {
         this.id = user.getId();
-        this.firstname = user.getFirstname();
-        this.lastname = user.getLastname();
         this.email = user.getEmail();
-        this.profilePicture = user.getProfilePicture();
         this.username = user.getUsername();
         this.phoneNumber = user.getPhoneNumber();
         this.role = user.getRole();

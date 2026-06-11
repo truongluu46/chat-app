@@ -1,12 +1,15 @@
 package com.be.chat_app.entity;
 
+import com.be.chat_app.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Set;
 
 
@@ -22,20 +25,13 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "first_name")
-    private String firstname;
-
-    @Column(name = "last_name")
-    private String lastname;
-
     @Column(name = "email", unique = true)
     private String email;
 
     @Column(name = "password")
     private String password;
 
-    @Column(name = "profile_picture")
-    private String profilePicture;
+    private String avatarUrl;
 
     @Column(unique = true, nullable = false)
     private String username;
@@ -46,17 +42,19 @@ public class User {
     @ManyToOne(fetch = FetchType.EAGER)
     private Role role;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private ActiveSession session;
+    @OneToMany(mappedBy = "createBy")
+    private List<MessageRoom> messageRooms;
 
-    @Column(name = "token")
-    private String token;
+    @OneToMany(mappedBy = "user")
+    private List<MessageRoomMember> messageRoomMembers;
 
-    @Column(name = "is_logger_in")
-    private boolean isLoggerIn;
+    @Enumerated(EnumType.STRING)
+    private UserStatus status;
 
     private boolean isEnabled = true;
 
     private LocalDateTime createdAt;
+
+    private LocalDateTime lastLogin;
 
 }
