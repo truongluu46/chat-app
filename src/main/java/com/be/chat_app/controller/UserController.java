@@ -1,5 +1,6 @@
 package com.be.chat_app.controller;
 
+import com.be.chat_app.dto.UserDTO;
 import com.be.chat_app.dto.request.UserRegistrationRequest;
 import com.be.chat_app.dto.response.ApiResponse;
 import com.be.chat_app.dto.response.UserResponse;
@@ -9,6 +10,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -17,17 +21,28 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequestMapping("/api/v1/users")
+@RequestMapping("${api.prefix}/users")
 public class UserController {
     UserServiceImpl userService;
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    ApiResponse registerUser(@RequestBody UserRegistrationRequest request){
-        ApiResponse<UserResponse> apiResponse = new ApiResponse<>();
-        apiResponse.setData(userService.createUser(request));
-        return apiResponse;
+    public ResponseEntity<UserDTO> login(@RequestBody final UserDTO userDTO){
+        return ResponseEntity.ok(userService.login(userDTO));
     }
+
+    @MessageMapping("/user/connect")
+    @SendTo("/topic/active")
+    public UserDTO connect (@RequestBody UserDTO userDTO) {
+        return userService.connect(userDTO);
+    }
+
+//    @PostMapping
+//    @ResponseStatus(HttpStatus.CREATED)
+//    ApiResponse registerUser(@RequestBody UserRegistrationRequest request){
+//        ApiResponse<UserResponse> apiResponse = new ApiResponse<>();
+//        apiResponse.setData(userService.createUser(request));
+//        return apiResponse;
+//    }
 
     @PatchMapping("/avatar/{userId}")
     @ResponseStatus(HttpStatus.OK)

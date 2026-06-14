@@ -1,11 +1,13 @@
 package com.be.chat_app.service.impl;
 
 import com.be.chat_app.config.CloudinaryConfig;
+import com.be.chat_app.dto.UserDTO;
 import com.be.chat_app.dto.request.UserRegistrationRequest;
 import com.be.chat_app.dto.response.BaseResponse;
 import com.be.chat_app.dto.response.UploadImageResponse;
 import com.be.chat_app.dto.response.UserResponse;
 import com.be.chat_app.entity.User;
+import com.be.chat_app.enums.UserStatus;
 import com.be.chat_app.exceptions.AppException;
 import com.be.chat_app.exceptions.EmptyFieldException;
 import com.be.chat_app.exceptions.ErrorCode;
@@ -36,21 +38,43 @@ public class UserServiceImpl implements UserService {
     private final Cloudinary cloudinary;
     private final UserMapper userMapper;
 
-    public UserResponse createUser(UserRegistrationRequest request){
-        User user = new User();
-        user.setFirstname(request.getFirstName());
-        user.setLastname(request.getLastName());
-        user.setEmail(request.getEmail());
+    public UserDTO login(final UserDTO userDTO){
+        final User user = userRepository.findByUsername(userDTO.getUsername())
+                .orElseGet(() -> createUser(userDTO));
 
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        validatePassword(userDTO, user.getPassword());
 
-        user.setPhoneNumber(request.getPhoneNumber());
-        user.setUsername(request.getUsername());
-        user.setProfilePicture(request.getProfilePicture());
-        user.setCreatedAt(LocalDateTime.now());
+        return userMapper.toUserDTO(user);
 
-        User savedUser = userRepository.save(user);
-        return new UserResponse(savedUser) ;
+    }
+
+    private void validatePassword(UserDTO userDTO, String password) {
+        if (!userDTO.getPassword().equals(password)){
+            throw new AppException(ErrorCode.PASSWORD_INVALID);
+        }
+    }
+
+    public User createUser(UserDTO userDTO){
+        final User user = User.builder()
+                .username(userDTO.getUsername())
+                .password(userDTO.getPassword())
+                .status(UserStatus.ONLINE)
+                .lastLogin(LocalDateTime.now())
+                .build();
+
+
+        return userRepository.save(user);
+
+    }
+
+    public UserDTO connect(UserDTO userDTO){
+        Optional<User> user = userRepository.findById(userDTO.getId());
+        user.ifPresent(u -> {
+            u.setStatus(UserStatus.ONLINE);
+            u.setLastLogin(LocalDateTime.now());
+            userRepository.save(u);
+        });
+        return user.map(u ->userMapper.toUserDTO(u)).orElse(null);
     }
 
 
@@ -122,7 +146,7 @@ public class UserServiceImpl implements UserService {
     public UserResponse uploadUserAvatar(Long id, MultipartFile file){
         User user =userRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
         UploadImageResponse uploadImageResponse = uploadAvatarImage(file);
-        user.setProfilePicture(uploadImageResponse.getImageUrl());
+        user.setAvatarUrl(uploadImageResponse.getImageUrl());
         userRepository.save(user);
         return new UserResponse(user);
     }

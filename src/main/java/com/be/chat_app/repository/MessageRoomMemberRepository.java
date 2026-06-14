@@ -10,7 +10,5 @@ import java.util.Optional;
 @Repository
 public interface MessageRoomMemberRepository extends JpaRepository<MessageRoomMember, MessageRoomMemberKey> {
 
-    Optional<MessageRoomMember> findById(Long messageRoomId);
-
 
 }
