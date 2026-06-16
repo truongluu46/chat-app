@@ -1,6 +1,5 @@
 package com.be.chat_app.service.impl;
 
-import com.be.chat_app.config.CloudinaryConfig;
 import com.be.chat_app.dto.UserDTO;
 import com.be.chat_app.dto.request.UserRegistrationRequest;
 import com.be.chat_app.dto.response.BaseResponse;
@@ -77,6 +76,30 @@ public class UserServiceImpl implements UserService {
         return user.map(u ->userMapper.toUserDTO(u)).orElse(null);
     }
 
+    public List<UserDTO> getOnlineUsers(){
+        return userRepository.findAllByStatus(UserStatus.ONLINE)
+                .stream()
+                .map(user -> userMapper.toUserDTO(user))
+                .toList();
+
+    }
+
+    public UserDTO logout(Long id){
+        Optional<User> user = userRepository.findById(id);
+        user.ifPresent(u -> {
+            u.setStatus(UserStatus.OFFLINE);
+            u.setLastLogin(LocalDateTime.now());
+            userRepository.save(u);
+        });
+        return user.map(u ->userMapper.toUserDTO(u)).orElse(null);
+    }
+
+    public List<UserDTO> searchUsersByUsername(String username){
+        return userRepository.findAllByUsernameContainingIgnoreCase(username)
+                .stream()
+                .map(user -> userMapper.toUserDTO(user))
+                .toList();
+    }
 
     public List<User> getUsers(){
         //log.info("In method get user");

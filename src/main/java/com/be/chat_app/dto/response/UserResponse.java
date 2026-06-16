@@ -1,10 +1,8 @@
 package com.be.chat_app.dto.response;
 
-import com.be.chat_app.entity.ActiveSession;
 import com.be.chat_app.entity.Role;
 import com.be.chat_app.entity.User;
 import com.be.chat_app.enums.UserStatus;
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

@@ -33,7 +33,26 @@ public class UserController {
     @MessageMapping("/user/connect")
     @SendTo("/topic/active")
     public UserDTO connect (@RequestBody UserDTO userDTO) {
+
         return userService.connect(userDTO);
+    }
+
+    @MessageMapping("/user/disconnect")
+    @SendTo("/topic/active")
+    public UserDTO disconnect (@RequestBody UserDTO userDTO) {
+        return userService.logout(userDTO.getId());
+    }
+
+    @GetMapping("/online")
+    public ResponseEntity<List<UserDTO>> getOnlineUsers(){
+
+        return ResponseEntity.ok(userService.getOnlineUsers());
+    }
+
+    @GetMapping("/search/{username}")
+    public ResponseEntity<List<UserDTO>> searchUsersByUsername(@PathVariable("username") String username){
+
+        return ResponseEntity.ok(userService.searchUsersByUsername(username));
     }
 
 //    @PostMapping

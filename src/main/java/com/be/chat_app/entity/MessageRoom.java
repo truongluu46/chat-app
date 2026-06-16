@@ -13,6 +13,7 @@ import java.util.UUID;
 @Table(name = "message_room")
 @Getter
 @Setter
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @EntityListeners(AuditingEntityListener.class)
