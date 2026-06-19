@@ -25,8 +25,8 @@ public class MessageRoomController {
         return ResponseEntity.ok(messageRoomService.createMessageRoom(members, username));
     }
 
-    @GetMapping("/find-chat-room-at-least-one-content/{username}")
-    public ResponseEntity<List<MessageRoomDTO>> findMessageRoomAtLeastOneContent(@PathVariable final String username){
-        return ResponseEntity.ok(messageRoomService.findMessageRoomAtLeastOneContent(username));
+    @GetMapping("/find-chat-room-at-least-one-content/{username}/{roomId}")
+    public ResponseEntity<List<MessageRoomDTO>> findMessageRoomAtLeastOneContent(@PathVariable Long messageRoomId,@PathVariable final String username){
+        return ResponseEntity.ok(messageRoomService.findMessageRoomAtLeastOneContent(messageRoomId, username));
     }
 }

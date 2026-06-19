@@ -3,6 +3,7 @@ package com.be.chat_app.dto;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 public class MessageRoomDTO {
@@ -14,5 +15,10 @@ public class MessageRoomDTO {
     private LocalDateTime createdAt;
     private Long createBy;
 
+    private MessageContentDTO lastMessage;
+
+    private List<MessageRoomMemberDTO> members;
+
+    private Long unseenCount;
 
 }

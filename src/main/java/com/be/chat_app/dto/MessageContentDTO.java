@@ -15,4 +15,5 @@ public class MessageContentDTO {
     private String sender;
 
     private Long senderId;
+
 }

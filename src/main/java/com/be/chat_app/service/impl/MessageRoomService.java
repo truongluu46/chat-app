@@ -1,15 +1,18 @@
 package com.be.chat_app.service.impl;
 
+import com.be.chat_app.dto.MessageContentDTO;
 import com.be.chat_app.dto.MessageRoomDTO;
+import com.be.chat_app.dto.MessageRoomMemberDTO;
 import com.be.chat_app.entity.MessageContent;
 import com.be.chat_app.entity.MessageRoom;
 import com.be.chat_app.entity.MessageRoomMember;
 import com.be.chat_app.entity.User;
 import com.be.chat_app.mapper.MessageRoomMapper;
-import com.be.chat_app.mapper.UserMapper;
 import com.be.chat_app.repository.MessageRoomMemberRepository;
 import com.be.chat_app.repository.MessageRoomRepository;
 import com.be.chat_app.repository.UserRepository;
+import com.be.chat_app.service.MessageContentService;
+import com.be.chat_app.service.MessageRoomMemberService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -25,7 +28,9 @@ public class MessageRoomService {
     private final MessageRoomMapper messageRoomMapper;
     private final MessageRoomRepository messageRoomRepository;
     private final UserRepository userRepository;
-
+    private final MessageContentService messageContentService;
+    private final MessageRoomMemberService messageRoomMemberService;
+    private final MessageRoomMemberRepository messageRoomMemberRepository;
 
 
     public MessageRoomDTO findMessageRoomByMember (final List<String> members){
@@ -40,7 +45,7 @@ public class MessageRoomService {
         final User user = userRepository.findByUsername(username).orElseThrow(() -> new EntityNotFoundException("User not found with username:"));
         MessageRoom messageRoom = MessageRoom.builder()
                 .name("")
-                .isGroup(members.size() > 2)
+                .isGroup(members.size() > 1)
                 .createBy(user)
                 .members(new ArrayList<>())
                 .build();
@@ -56,17 +61,7 @@ public class MessageRoomService {
                    .build();
            messageRoom.getMembers().add(messageRoomMember);
        });
-        MessageContent messageContent = MessageContent.builder()
-                .content("Welcome to the group!")
-                .dateSent(LocalDateTime.now())
-                .messageRoom(messageRoom)
-                .user(user)
-                .build();
 
-        if(messageRoom.getMessageContents() == null){
-            messageRoom.setMessageContents(new ArrayList<>());
-        }
-        messageRoom.getMessageContents().add(messageContent);
 
        MessageRoom savedMessageRoom = messageRoomRepository.save(messageRoom);
 
@@ -74,10 +69,19 @@ public class MessageRoomService {
 
     }
 
-    public List<MessageRoomDTO> findMessageRoomAtLeastOneContent(final String username){
+    public List<MessageRoomDTO> findMessageRoomAtLeastOneContent(final Long messageRoomId,final String username){
+        User user = userRepository.findByUsername(username).orElseThrow(() -> new EntityNotFoundException("User not found with username:"));
         return messageRoomRepository.findMessageRoomAtLeastOneContent(username)
                 .stream()
-                .map(m -> messageRoomMapper.toMessageRoomDTO(m, new MessageRoomDTO()))
+                .map(m -> {
+                    final MessageRoomDTO messageRoomDTO = messageRoomMapper.toMessageRoomDTO(m, new MessageRoomDTO());
+                    messageRoomDTO.setUnseenCount(messageContentService.countUnseenMessage(messageRoomId, user.getId()));
+                    final MessageContentDTO lastMessage = messageContentService.getLastMessage(m.getId());
+                    messageRoomDTO.setLastMessage(lastMessage);
+                    final List<MessageRoomMemberDTO> members = messageRoomMemberService.findByMessageRoomId(m.getId());
+                    messageRoomDTO.setMembers(members);
+                    return messageRoomDTO;
+                })
                 .toList();
     }
 }
