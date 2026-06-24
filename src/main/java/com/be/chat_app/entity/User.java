@@ -55,4 +55,7 @@ public class User {
 
     private LocalDateTime lastLogin;
 
+    @OneToMany(mappedBy = "user")
+    private List<MessageContent> messageContents;
+
 }

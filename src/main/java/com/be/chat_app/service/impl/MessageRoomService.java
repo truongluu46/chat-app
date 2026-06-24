@@ -3,6 +3,7 @@ package com.be.chat_app.service.impl;
 import com.be.chat_app.dto.MessageContentDTO;
 import com.be.chat_app.dto.MessageRoomDTO;
 import com.be.chat_app.dto.MessageRoomMemberDTO;
+import com.be.chat_app.entity.MessageContent;
 import com.be.chat_app.entity.MessageRoom;
 import com.be.chat_app.entity.MessageRoomMember;
 import com.be.chat_app.entity.User;
@@ -51,7 +52,7 @@ public class MessageRoomService {
         final User user = userRepository.findByUsername(username).orElseThrow(() -> new EntityNotFoundException("User not found with username:"));
         MessageRoom messageRoom = MessageRoom.builder()
                 .name("")
-                .isGroup(members.size() > 1)
+                .isGroup(members.size() > 2)
                 .createBy(user)
                 .members(new ArrayList<>())
                 .build();
@@ -67,6 +68,19 @@ public class MessageRoomService {
                    .build();
            messageRoom.getMembers().add(messageRoomMember);
        });
+
+//                //temp
+//        MessageContent messageContent = MessageContent.builder()
+//                .content("Welcome")
+//                .dateSent(LocalDateTime.now())
+//                .messageRoom(messageRoom)
+//                .user(user)
+//                .build();
+//
+//        if(messageRoom.getMessageContents() == null) {
+//            messageRoom.setMessageContents(new ArrayList<>());
+//        }
+//        messageRoom.getMessageContents().add(messageContent);
 
 
        MessageRoom savedMessageRoom = messageRoomRepository.save(messageRoom);

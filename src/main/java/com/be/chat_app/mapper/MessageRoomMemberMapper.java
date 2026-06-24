@@ -8,6 +8,7 @@ import com.be.chat_app.repository.MessageRoomRepository;
 import com.be.chat_app.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -27,7 +28,7 @@ public class MessageRoomMemberMapper {
         return messageRoomMemberDTO;
     }
 
-    public MessageRoomMember toEntity(final MessageRoomMember messageRoomMember, final MessageRoomMemberDTO messageRoomMemberDTO){
+    public MessageRoomMember toEntity( final MessageRoomMemberDTO messageRoomMemberDTO,final MessageRoomMember messageRoomMember){
         final MessageRoom messageRoom = messageRoomMemberDTO.getMessageRoomId() == null
                 ? null : messageRoomRepository.findById(messageRoomMemberDTO.getMessageRoomId())
                 .orElseThrow(()-> new EntityNotFoundException("Message room not found"));
