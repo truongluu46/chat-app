@@ -17,7 +17,7 @@ public class MessageRoomController {
 
     @GetMapping("/find-chat-room")
     public ResponseEntity<MessageRoomDTO> findChatRoomByMember(@RequestParam final List<String> members){
-        return ResponseEntity.ok(messageRoomService.findMessageRoomByMember(members));
+        return ResponseEntity.ok(messageRoomService.findMessageRoomByMembers(members));
     }
 
     @PostMapping("/create-chat-room")
@@ -25,8 +25,13 @@ public class MessageRoomController {
         return ResponseEntity.ok(messageRoomService.createMessageRoom(members, username));
     }
 
-    @GetMapping("/find-chat-room-at-least-one-content/{username}/{roomId}")
-    public ResponseEntity<List<MessageRoomDTO>> findMessageRoomAtLeastOneContent(@PathVariable Long messageRoomId,@PathVariable final String username){
-        return ResponseEntity.ok(messageRoomService.findMessageRoomAtLeastOneContent(messageRoomId, username));
+    @GetMapping("/find-chat-room-at-least-one-content/{username}")
+    public ResponseEntity<List<MessageRoomDTO>> findMessageRoomAtLeastOneContent(@PathVariable final String username){
+        return ResponseEntity.ok(messageRoomService.findMessageRoomAtLeastOneContent(username));
     }
+
+    @GetMapping("/{roomId}")
+    public ResponseEntity<MessageRoomDTO> findByRoomId(@PathVariable Long roomId){
+        return ResponseEntity.ok(messageRoomService.findByRoomId(roomId));
+}
 }

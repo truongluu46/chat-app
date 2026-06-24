@@ -22,7 +22,7 @@ public interface MessageContentRepository extends JpaRepository<MessageContent, 
                 JOIN MessageRoomMember messageRoomMember
                                 ON messageContent.messageRoom = messageRoomMember.messageRoom
                 WHERE messageRoomMember.user.id = :userId
-                                AND messageContent.messageRoom = :messageRoomId
+                                AND messageContent.messageRoom.id = :messageRoomId
                                 AND messageContent.user.id <> :userId
                                 AND messageContent.dateSent > messageRoomMember.lastSeen
                                                 """)
