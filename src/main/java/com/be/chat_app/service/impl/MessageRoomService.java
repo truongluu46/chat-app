@@ -121,4 +121,10 @@ public class MessageRoomService {
                 .orElse(null)
                 ;
     }
+
+    public MessageRoomDTO updateChatRoomName(Long roomId, String name){
+        MessageRoom messageRoom = messageRoomRepository.findById(roomId).orElseThrow(()-> new EntityNotFoundException("Message room not found"));
+        messageRoom.setName(name);
+        return messageRoomMapper.toMessageRoomDTO(messageRoomRepository.save(messageRoom), new MessageRoomDTO());
+    }
 }

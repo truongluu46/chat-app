@@ -33,5 +33,10 @@ public class MessageRoomController {
     @GetMapping("/{roomId}")
     public ResponseEntity<MessageRoomDTO> findByRoomId(@PathVariable Long roomId){
         return ResponseEntity.ok(messageRoomService.findByRoomId(roomId));
-}
+    }
+
+    @PostMapping("/update-messageroom-name/{roomId}")
+    public ResponseEntity<MessageRoomDTO> updateChatRoomName(@PathVariable Long roomId, @RequestBody String name) {
+        return ResponseEntity.ok(messageRoomService.updateChatRoomName(roomId,name));
+    }
 }
